@@ -1,4 +1,3 @@
-# [Tytuł projektu]
+# WORLD HARDEST GAME
 Autor: Dawid Ludka
-Laboratorium informatyki 2026/27 
-lubie placki
+Laboratorium informatyki 2026/27
