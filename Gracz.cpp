@@ -1,4 +1,5 @@
 #include "Gracz.h"
+#include "Przeciwnik.h"
 #include <SFML/Graphics.hpp>
 
 Gracz::Gracz(float sPosX, float sPosY, float sSpeed, float sSize){
@@ -8,6 +9,8 @@ Gracz::Gracz(float sPosX, float sPosY, float sSpeed, float sSize){
     if(sPosY > 80.f && sPosY <= 800.f){
         PosY = sPosY;
     }else PosY = 440.f;
+    startX = PosX;
+    startY = PosY;
     Speed = sSpeed;
     if(sSize >= 10.f && sSize< 720.f){
         Size = sSize;
@@ -52,6 +55,20 @@ void Gracz::clampToBounds(float width, float height){
     shape.setPosition({PosX, PosY});
 }
 
+bool Gracz::collidePrzeciwnik(const Przeciwnik& p){
+    if((PosX + Size/2.f) >= (p.getPosition().x - p.getRadius()) && (PosX - Size/2.f) <= (p.getPosition().x + p.getRadius()) && (PosY + Size/2.f) >= (p.getPosition().y - p.getRadius()) && (PosY - Size/2.f) < (p.getPosition().y + p.getRadius())){
+        reset();
+        shape.setPosition({PosX, PosY});
+        return true;
+    }else {return false;}
+}
+
 void Gracz::draw(sf::RenderTarget& target) const{
     target.draw(shape);
+}
+
+void Gracz::reset(){
+    PosX = startX;
+    PosY = startY;
+    shape.setPosition({PosX, PosY});
 }
