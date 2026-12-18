@@ -1,0 +1,11 @@
+*.o
+*.obj
+*.exe
+*.dll
+*.log
+build.log
+run.log
+_backup_dll/
+.vscode/
+.vs/
+Thumbs.db

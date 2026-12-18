@@ -1,5 +1,6 @@
 #include "Gracz.h"
 #include "Przeciwnik.h"
+#include "Poziom.h"
 #include <SFML/Graphics.hpp>
 
 Gracz::Gracz(float sPosX, float sPosY, float sSpeed, float sSize){
@@ -57,10 +58,16 @@ void Gracz::clampToBounds(float width, float height){
 
 bool Gracz::collidePrzeciwnik(const Przeciwnik& p){
     if((PosX + Size/2.f) >= (p.getPosition().x - p.getRadius()) && (PosX - Size/2.f) <= (p.getPosition().x + p.getRadius()) && (PosY + Size/2.f) >= (p.getPosition().y - p.getRadius()) && (PosY - Size/2.f) < (p.getPosition().y + p.getRadius())){
+        deaths++;
         reset();
         shape.setPosition({PosX, PosY});
         return true;
     }else {return false;}
+}
+
+bool Gracz::collideMeta(const sf::FloatRect& finish) const {
+    sf::FloatRect playerRect({PosX - Size/2.f, PosY - Size/2.f}, {Size, Size});
+    return playerRect.findIntersection(finish).has_value();
 }
 
 void Gracz::draw(sf::RenderTarget& target) const{
@@ -70,5 +77,11 @@ void Gracz::draw(sf::RenderTarget& target) const{
 void Gracz::reset(){
     PosX = startX;
     PosY = startY;
+    shape.setPosition({PosX, PosY});
+}
+
+void Gracz::setPosition(float x, float y) {
+    PosX = x;
+    PosY = y;
     shape.setPosition({PosX, PosY});
 }

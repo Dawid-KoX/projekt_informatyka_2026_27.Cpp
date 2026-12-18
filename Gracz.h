@@ -10,6 +10,7 @@ class Gracz{
     float Size;
     float startX = 0.0f;
     float startY = 0.0f;
+    int deaths = 0;
     sf::RectangleShape shape;
     public:
     Gracz(float sPosX, float sPosY, float sSpeed, float sSize);
@@ -17,11 +18,14 @@ class Gracz{
     void clampToBounds(float width, float height);
     bool collidePrzeciwnik(const Przeciwnik& p);
     //bool collideMoneta(const Moneta& p);
-    //bool collideMeta(const Meta& p);
+    bool collideMeta(const sf::FloatRect& finish) const;
     void draw(sf::RenderTarget& target) const;
     void reset();
+    int getDeaths() const {return deaths;}
+    void resetDeaths() {deaths = 0;}
     float getPosX() const{return PosX;}
     float getPosY() const{return PosY;}
     float getSpeed() const{return Speed;}
     float getSize() const{return Size;}
+    void setPosition(float x, float y);
 };
