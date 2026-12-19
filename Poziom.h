@@ -1,6 +1,7 @@
 #pragma once
 #include <SFML/Graphics.hpp>
 #include <vector>
+#include <string>
 #include "Przeciwnik.h"
 
 class Gracz;
@@ -28,4 +29,7 @@ public:
 
     sf::Vector2f getStartGracza() const;
     const std::vector<Przeciwnik>& getPrzeszkody() const;
+
+    Poziom() = default;
+    bool loadFromFile(const std::string& path);
 };

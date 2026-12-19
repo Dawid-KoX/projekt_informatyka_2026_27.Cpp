@@ -6,16 +6,19 @@
 Gracz::Gracz(float sPosX, float sPosY, float sSpeed, float sSize){
     if(sPosX > 0.f && sPosX <= 1200.f){
         PosX = sPosX;
-    }else PosX = 600.f;
+    }
+    else PosX = 600.f;
     if(sPosY > 80.f && sPosY <= 800.f){
         PosY = sPosY;
-    }else PosY = 440.f;
+    }
+    else PosY = 440.f;
     startX = PosX;
     startY = PosY;
     Speed = sSpeed;
     if(sSize >= 10.f && sSize< 720.f){
         Size = sSize;
-    }else Size = 40.f;
+    }
+    else Size = 40.f;
     shape.setSize({Size, Size});
     shape.setOrigin({Size/2.f, Size/2.f});
     shape.setPosition({PosX, PosY});
@@ -70,7 +73,7 @@ bool Gracz::collideMeta(const sf::FloatRect& finish) const {
     return playerRect.findIntersection(finish).has_value();
 }
 
-void Gracz::draw(sf::RenderTarget& target) const{
+void Gracz::draw(sf::RenderTarget& target) const {
     target.draw(shape);
 }
 
@@ -80,7 +83,15 @@ void Gracz::reset(){
     shape.setPosition({PosX, PosY});
 }
 
-void Gracz::setPosition(float x, float y) {
+void Gracz::setPosition(float x, float y){
+    PosX = x;
+    PosY = y;
+    shape.setPosition({PosX, PosY});
+}
+
+void Gracz::setStartPosition(float x, float y){
+    startX = x;
+    startY = y;
     PosX = x;
     PosY = y;
     shape.setPosition({PosX, PosY});

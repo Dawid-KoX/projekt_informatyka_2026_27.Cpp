@@ -1,3 +1,7 @@
+#include <algorithm>
+#include <fstream>
+#include <sstream>
+#include <string>
 #include "Poziom.h"
 #include "Gracz.h"
 
@@ -8,11 +12,11 @@ Poziom::Poziom(sf::Vector2f start, sf::FloatRect metaRect)
     finishShape.setFillColor(sf::Color(80, 200, 120, 180));
 }
 
-void Poziom::addObstacle(const Przeciwnik& przeciwnik) {
+void Poziom::addObstacle(const Przeciwnik& przeciwnik){
     obstacles.push_back(przeciwnik);
 }
 
-void Poziom::addWall(sf::Vector2f pos, sf::Vector2f size, sf::Color colour) {
+void Poziom::addWall(sf::Vector2f pos, sf::Vector2f size, sf::Color colour){
     sf::RectangleShape wall;
     wall.setPosition(pos);
     wall.setSize(size);
@@ -20,8 +24,8 @@ void Poziom::addWall(sf::Vector2f pos, sf::Vector2f size, sf::Color colour) {
     walls.push_back(wall);
 }
 
-void Poziom::update(float dt) {
-    for (auto& obstacle : obstacles) {
+void Poziom::update(float dt){
+    for(auto& obstacle : obstacles){
         obstacle.update(dt);
     }
 }
@@ -29,11 +33,11 @@ void Poziom::update(float dt) {
 void Poziom::draw(sf::RenderWindow& window) const {
     window.draw(finishShape);
 
-    for (const auto& wall : walls) {
+    for(const auto& wall : walls){
         window.draw(wall);
     }
 
-    for (const auto& obstacle : obstacles) {
+    for(const auto& obstacle : obstacles){
         obstacle.draw(window);
     }
 }
@@ -42,19 +46,19 @@ bool Poziom::ifPlayerFin(const Gracz& gracz) const {
     return gracz.collideMeta(finish);
 }
 
-bool Poziom::checkCollision(Gracz& gracz) {
-    for (const auto& obstacle : obstacles) {
-        if (gracz.collidePrzeciwnik(obstacle)) {
+bool Poziom::checkCollision(Gracz& gracz){
+    for(const auto& obstacle : obstacles){
+        if(gracz.collidePrzeciwnik(obstacle)){
             return true;
         }
     }
     return false;
 }
 
-void Poziom::resolveWallCollision(Gracz& gracz) {
-    float half = gracz.getSize() / 2.f;
+void Poziom::resolveWallCollision(Gracz& gracz){
+    float half = gracz.getSize()/2.f;
 
-    for (const auto& wall : walls) {
+    for(const auto& wall : walls){
         float gLeft   = gracz.getPosX() - half;
         float gRight  = gracz.getPosX() + half;
         float gTop    = gracz.getPosY() - half;
@@ -68,7 +72,7 @@ void Poziom::resolveWallCollision(Gracz& gracz) {
         float wBottom = wPos.y + wSize.y;
 
         bool overlap = (gRight > wLeft && gLeft < wRight && gBottom > wTop && gTop < wBottom);
-        if (!overlap) continue;
+        if(!overlap) continue;
 
         float fromLeft   = gRight - wLeft;
         float fromRight  = wRight - gLeft;
@@ -78,7 +82,7 @@ void Poziom::resolveWallCollision(Gracz& gracz) {
         float minX = std::min(fromLeft, fromRight);
         float minY = std::min(fromTop, fromBottom);
 
-        if (minX < minY) {
+        if(minX < minY){
             if(fromLeft < fromRight){
                 gracz.setPosition(wLeft - half, gracz.getPosY());
             }
@@ -86,7 +90,7 @@ void Poziom::resolveWallCollision(Gracz& gracz) {
                 gracz.setPosition(wRight + half, gracz.getPosY());
             }
         } 
-        else {
+        else{
             if(fromTop < fromBottom){
                 gracz.setPosition(gracz.getPosX(), wTop - half);
             }
@@ -103,4 +107,57 @@ sf::Vector2f Poziom::getStartGracza() const {
 
 const std::vector<Przeciwnik>& Poziom::getPrzeszkody() const {
     return obstacles;
+}
+
+bool Poziom::loadFromFile(const std::string& path){
+    std::ifstream file(path);
+    if(!file.is_open()){
+        return false;
+    }
+
+    walls.clear();
+    obstacles.clear();
+    PlayerStart = {120.f, 440.f};
+    finish = sf::FloatRect({1050.f, 150.f}, {80.f, 550.f});
+
+    std::string line;
+    while(std::getline(file, line)){
+        if(line.empty() || line[0] == '#'){
+            continue;
+        }
+
+        std::istringstream iss(line);
+        std::string type;
+        iss >> type;
+
+        if(type == "START"){
+            iss >> PlayerStart.x >> PlayerStart.y;
+        }
+        else if(type == "META"){
+            float x, y, w, h;
+            iss >> x >> y >> w >> h;
+            finish = sf::FloatRect({x, y}, {w, h});
+        }
+        else if(type == "WALL"){
+            float x, y, w, h;
+            iss >> x >> y >> w >> h;
+            addWall({x, y}, {w, h});
+        }
+        else if(type == "LINE"){
+            float x1, y1, x2, y2;
+            int going = 1;
+            iss >> x1 >> y1 >> x2 >> y2 >> going;
+            addObstacle(Przeciwnik({x1, y1}, {x2, y2}, going != 0));
+        }
+        else if(type == "CIRCLE"){
+            float cx, cy, radius, angle;
+            iss >> cx >> cy >> radius >> angle;
+            addObstacle(Przeciwnik({cx, cy}, radius, angle));
+        }
+    }
+
+    finishShape.setPosition(finish.position);
+    finishShape.setSize(finish.size);
+    finishShape.setFillColor(sf::Color(80, 200, 120, 180));
+    return true;
 }

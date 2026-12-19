@@ -28,4 +28,5 @@ class Gracz{
     float getSpeed() const{return Speed;}
     float getSize() const{return Size;}
     void setPosition(float x, float y);
+    void setStartPosition(float x, float y);
 };

@@ -1,0 +1,26 @@
+START 90 150
+META 560 400 80 80
+
+# Zewnetrzna sciana gorna i dolna pod korytarz wejsciowy
+WALL 0 210 1020 40
+WALL 160 660 880 40
+WALL 160 330 40 330
+WALL 1000 210 40 490
+
+# Wewnetrzna spirala
+WALL 180 330 680 40
+WALL 860 330 40 230
+WALL 360 520 540 40
+
+# Synchroniczny "mlyn" - ten sam promien 190 (idealna synchronizacja!)
+CIRCLE 600 440 190 0.00
+CIRCLE 600 440 190 1.57
+CIRCLE 600 440 190 3.14
+CIRCLE 600 440 190 4.71
+
+# Drugi pierscien (promien 115 - szybszy, tez idealnie zsynchronizowany)
+CIRCLE 600 440 115 0.00
+CIRCLE 600 440 115 3.14
+
+# Kulka pilnujaca gornego korytarza (jak na screenie)
+LINE 200 145 980 145 1
