@@ -1,6 +1,7 @@
 #include "Gracz.h"
 #include "Przeciwnik.h"
 #include "Poziom.h"
+#include "Moneta.h"
 #include <SFML/Graphics.hpp>
 
 Gracz::Gracz(float sPosX, float sPosY, float sSpeed, float sSize){
@@ -65,7 +66,18 @@ bool Gracz::collidePrzeciwnik(const Przeciwnik& p){
         reset();
         shape.setPosition({PosX, PosY});
         return true;
-    }else {return false;}
+    }
+    else {return false;}
+}
+
+bool Gracz::collideMoneta(const Moneta& p){
+    if(p.isCollected()){
+        return false;
+    }
+    if((PosX + Size/2.f) >= (p.getPosition().x - p.getRadius()) && (PosX - Size/2.f) <= (p.getPosition().x + p.getRadius()) && (PosY + Size/2.f) >= (p.getPosition().y - p.getRadius()) && (PosY - Size/2.f) < (p.getPosition().y + p.getRadius())){
+        return true;
+    }
+    else {return false;}
 }
 
 bool Gracz::collideMeta(const sf::FloatRect& finish) const {

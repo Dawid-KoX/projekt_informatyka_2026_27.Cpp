@@ -1,5 +1,5 @@
-#include "Przeciwnik.h"
 #include <SFML/Graphics.hpp>
+#include "Przeciwnik.h"
 
 Przeciwnik::Przeciwnik(sf::Vector2f startPos, sf::Vector2f endPos, bool goingToEnd)
 :
@@ -34,7 +34,7 @@ angle(angle)
 }
 
 void Przeciwnik::update(float dt){
-    switch (typRuchu) {
+    switch(typRuchu){
         case TypRuchu::Odcinek: {
             sf::Vector2f target;
             if(goingToEnd == true){
@@ -72,7 +72,7 @@ void Przeciwnik::update(float dt){
     }
 }
 
-void Przeciwnik::draw(sf::RenderTarget& target) const{
+void Przeciwnik::draw(sf::RenderTarget& target) const {
     target.draw(shape);
 }
 

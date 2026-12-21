@@ -12,8 +12,12 @@ Poziom::Poziom(sf::Vector2f start, sf::FloatRect metaRect)
     finishShape.setFillColor(sf::Color(80, 200, 120, 180));
 }
 
-void Poziom::addObstacle(const Przeciwnik& przeciwnik){
-    obstacles.push_back(przeciwnik);
+void Poziom::addObstacle(const Przeciwnik& obstacle){
+    obstacles.push_back(obstacle);
+}
+
+void Poziom::addCoin(const Moneta& coin){
+    coins.push_back(coin);
 }
 
 void Poziom::addWall(sf::Vector2f pos, sf::Vector2f size, sf::Color colour){
@@ -28,9 +32,16 @@ void Poziom::update(float dt){
     for(auto& obstacle : obstacles){
         obstacle.update(dt);
     }
+
+    if(allCoinsCollected()){
+        finishShape.setFillColor(sf::Color(80, 200, 120, 180));
+    }  
+    else{
+        finishShape.setFillColor(sf::Color(200, 80, 80, 120));
+    }
 }
 
-void Poziom::draw(sf::RenderWindow& window) const {
+void Poziom::draw(sf::RenderWindow& window) const{
     window.draw(finishShape);
 
     for(const auto& wall : walls){
@@ -40,9 +51,13 @@ void Poziom::draw(sf::RenderWindow& window) const {
     for(const auto& obstacle : obstacles){
         obstacle.draw(window);
     }
+
+    for(const auto& coin : coins){
+        coin.draw(window);
+    }
 }
 
-bool Poziom::ifPlayerFin(const Gracz& gracz) const {
+bool Poziom::ifPlayerFin(const Gracz& gracz) const{
     return gracz.collideMeta(finish);
 }
 
@@ -101,12 +116,35 @@ void Poziom::resolveWallCollision(Gracz& gracz){
     }
 }
 
-sf::Vector2f Poziom::getStartGracza() const {
+bool Poziom::allCoinsCollected() const{
+    for(const auto& coin : coins){
+        if(!coin.isCollected()){
+            return false;
+        }
+    }
+    return true;
+}
+
+void Poziom::resetCoins(){
+    for(auto& coin : coins){
+        coin.reset();
+    }
+}
+
+sf::Vector2f Poziom::getPlayerStart() const{
     return PlayerStart;
 }
 
-const std::vector<Przeciwnik>& Poziom::getPrzeszkody() const {
+const std::vector<Przeciwnik>& Poziom::getObstacles() const{
     return obstacles;
+}
+
+std::vector<Moneta>& Poziom::getCoins(){
+    return coins;
+}
+
+const std::vector<Moneta>& Poziom::getCoins() const{
+    return coins;
 }
 
 bool Poziom::loadFromFile(const std::string& path){
@@ -117,6 +155,7 @@ bool Poziom::loadFromFile(const std::string& path){
 
     walls.clear();
     obstacles.clear();
+    coins.clear();
     PlayerStart = {120.f, 440.f};
     finish = sf::FloatRect({1050.f, 150.f}, {80.f, 550.f});
 
@@ -153,6 +192,11 @@ bool Poziom::loadFromFile(const std::string& path){
             float cx, cy, radius, angle;
             iss >> cx >> cy >> radius >> angle;
             addObstacle(Przeciwnik({cx, cy}, radius, angle));
+        }
+        else if(type == "COIN"){
+            float x, y;
+            iss >> x >> y;
+            addCoin(Moneta({x, y}));
         }
     }
 

@@ -24,3 +24,9 @@ CIRCLE 600 440 115 3.14
 
 # Kulka pilnujaca gornego korytarza (jak na screenie)
 LINE 200 145 980 145 1
+
+# Monety
+COIN 560 105
+COIN 920 145
+COIN 780 445
+COIN 310 590
