@@ -1,7 +1,7 @@
 #pragma once
 #include <SFML/Graphics.hpp>
 
-enum class TypRuchu {
+enum class TypRuchu{
     Odcinek,
     Okrag
 };

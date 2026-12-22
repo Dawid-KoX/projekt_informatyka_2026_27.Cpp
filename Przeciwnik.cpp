@@ -6,8 +6,7 @@ Przeciwnik::Przeciwnik(sf::Vector2f startPos, sf::Vector2f endPos, bool goingToE
 typRuchu(TypRuchu::Odcinek),
 startPos(startPos),
 endPos(endPos),
-goingToEnd(goingToEnd)
-{
+goingToEnd(goingToEnd){
     shape.setRadius(radius);
     shape.setOrigin({radius, radius});
     shape.setPosition(startPos);
@@ -35,7 +34,7 @@ angle(angle)
 
 void Przeciwnik::update(float dt){
     switch(typRuchu){
-        case TypRuchu::Odcinek: {
+        case TypRuchu::Odcinek:{
             sf::Vector2f target;
             if(goingToEnd == true){
                 target = endPos;
@@ -58,7 +57,7 @@ void Przeciwnik::update(float dt){
             }
             break;
         }
-        case TypRuchu::Okrag: {
+        case TypRuchu::Okrag:{
             if(orbitRadius > 0.0f){
                 float angleSpeed = speed / orbitRadius;
                 angle += angleSpeed * dt;
@@ -72,14 +71,14 @@ void Przeciwnik::update(float dt){
     }
 }
 
-void Przeciwnik::draw(sf::RenderTarget& target) const {
+void Przeciwnik::draw(sf::RenderTarget& target) const{
     target.draw(shape);
 }
 
-sf::Vector2f Przeciwnik::getPosition() const {
+sf::Vector2f Przeciwnik::getPosition() const{
     return shape.getPosition();
 }
 
-float Przeciwnik::getRadius() const {
+float Przeciwnik::getRadius() const{
     return shape.getRadius();
 }

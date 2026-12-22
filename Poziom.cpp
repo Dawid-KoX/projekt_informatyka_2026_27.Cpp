@@ -74,24 +74,26 @@ void Poziom::resolveWallCollision(Gracz& gracz){
     float half = gracz.getSize()/2.f;
 
     for(const auto& wall : walls){
-        float gLeft   = gracz.getPosX() - half;
-        float gRight  = gracz.getPosX() + half;
-        float gTop    = gracz.getPosY() - half;
+        float gLeft = gracz.getPosX() - half;
+        float gRight = gracz.getPosX() + half;
+        float gTop = gracz.getPosY() - half;
         float gBottom = gracz.getPosY() + half;
 
         sf::Vector2f wPos  = wall.getPosition();
         sf::Vector2f wSize = wall.getSize();
-        float wLeft   = wPos.x;
-        float wRight  = wPos.x + wSize.x;
-        float wTop    = wPos.y;
+        float wLeft = wPos.x;
+        float wRight = wPos.x + wSize.x;
+        float wTop = wPos.y;
         float wBottom = wPos.y + wSize.y;
 
         bool overlap = (gRight > wLeft && gLeft < wRight && gBottom > wTop && gTop < wBottom);
-        if(!overlap) continue;
+        if(!overlap){
+            continue;
+        }
 
-        float fromLeft   = gRight - wLeft;
-        float fromRight  = wRight - gLeft;
-        float fromTop    = gBottom - wTop;
+        float fromLeft = gRight - wLeft;
+        float fromRight = wRight - gLeft;
+        float fromTop = gBottom - wTop;
         float fromBottom = wBottom - gTop;
 
         float minX = std::min(fromLeft, fromRight);

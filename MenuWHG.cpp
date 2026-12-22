@@ -19,31 +19,33 @@ Menu::Menu(float width, float height, const sf::Font& font)
         menu.push_back(t);
 }
 
-void Menu::przesunG()
-{
-    if (menu.empty()) return;
-    if (selectedItem >= 0 && selectedItem < static_cast<int>(menu.size()))
-    {
+void Menu::przesunG(){
+    if(menu.empty()){
+        return;
+    }
+    if(selectedItem >= 0 && selectedItem < static_cast<int>(menu.size())){
         menu[selectedItem].setFillColor(sf::Color::White);
         menu[selectedItem].setStyle(sf::Text::Style::Regular);
         selectedItem--;
-        if (selectedItem < 0)
+        if(selectedItem < 0){
             selectedItem = static_cast<int>(menu.size()) - 1;
+        }
         menu[selectedItem].setFillColor(sf::Color::Cyan);
         menu[selectedItem].setStyle(sf::Text::Style::Bold);
     }
 }
 
-void Menu::przesunD()
-{
-    if (menu.empty()) return;
-    if (selectedItem >= 0 && selectedItem < static_cast<int>(menu.size()))
-    {
+void Menu::przesunD(){
+    if(menu.empty()){
+        return;
+    }
+    if(selectedItem >= 0 && selectedItem < static_cast<int>(menu.size())){
         menu[selectedItem].setFillColor(sf::Color::White);
         menu[selectedItem].setStyle(sf::Text::Style::Regular);
         selectedItem++;
-        if (selectedItem >= static_cast<int>(menu.size()))
+        if (selectedItem >= static_cast<int>(menu.size())){
             selectedItem = 0;
+        }
         menu[selectedItem].setFillColor(sf::Color::Cyan);
         menu[selectedItem].setStyle(sf::Text::Style::Bold);
     }
@@ -61,8 +63,7 @@ void Menu::setPaused(bool isPaused){
     }
 }
 
-void Menu::draw(sf::RenderWindow &window)
-{
+void Menu::draw(sf::RenderWindow &window){
     if(paused){
         sf::Text pauseTitle(font, "PAUZA", 48);
         pauseTitle.setFillColor(sf::Color::Yellow);

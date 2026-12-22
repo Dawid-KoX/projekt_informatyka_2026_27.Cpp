@@ -7,7 +7,7 @@
 
 class Gracz;
 
-class Poziom {
+class Poziom{
 private:
     sf::Vector2f PlayerStart;
     sf::FloatRect finish;

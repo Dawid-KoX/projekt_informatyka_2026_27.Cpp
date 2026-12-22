@@ -8,18 +8,24 @@ Gracz::Gracz(float sPosX, float sPosY, float sSpeed, float sSize){
     if(sPosX > 0.f && sPosX <= 1200.f){
         PosX = sPosX;
     }
-    else PosX = 600.f;
+    else{
+        PosX = 600.f;
+    }
     if(sPosY > 80.f && sPosY <= 800.f){
         PosY = sPosY;
     }
-    else PosY = 440.f;
+    else{
+        PosY = 440.f;
+    }
     startX = PosX;
     startY = PosY;
     Speed = sSpeed;
     if(sSize >= 10.f && sSize< 720.f){
         Size = sSize;
     }
-    else Size = 40.f;
+    else{
+        Size = 40.f;
+    }
     shape.setSize({Size, Size});
     shape.setOrigin({Size/2.f, Size/2.f});
     shape.setPosition({PosX, PosY});
@@ -29,16 +35,16 @@ Gracz::Gracz(float sPosX, float sPosY, float sSpeed, float sSize){
 }
 
 void Gracz::move(float dt){
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Scan::A) || sf::Keyboard::isKeyPressed(sf::Keyboard::Scan::Left)){
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Scan::A) || sf::Keyboard::isKeyPressed(sf::Keyboard::Scan::Left)){
         PosX -= Speed*dt;
     }
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Scan::D) || sf::Keyboard::isKeyPressed(sf::Keyboard::Scan::Right)){
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Scan::D) || sf::Keyboard::isKeyPressed(sf::Keyboard::Scan::Right)){
         PosX += Speed*dt;
     }
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Scan::W) || sf::Keyboard::isKeyPressed(sf::Keyboard::Scan::Up)){
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Scan::W) || sf::Keyboard::isKeyPressed(sf::Keyboard::Scan::Up)){
         PosY -= Speed*dt;
     }
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Scan::S) || sf::Keyboard::isKeyPressed(sf::Keyboard::Scan::Down)){
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Scan::S) || sf::Keyboard::isKeyPressed(sf::Keyboard::Scan::Down)){
         PosY += Speed*dt;
     }
     shape.setPosition({PosX, PosY});
@@ -67,7 +73,9 @@ bool Gracz::collidePrzeciwnik(const Przeciwnik& p){
         shape.setPosition({PosX, PosY});
         return true;
     }
-    else {return false;}
+    else{
+        return false;
+    }
 }
 
 bool Gracz::collideMoneta(const Moneta& p){
@@ -77,15 +85,17 @@ bool Gracz::collideMoneta(const Moneta& p){
     if((PosX + Size/2.f) >= (p.getPosition().x - p.getRadius()) && (PosX - Size/2.f) <= (p.getPosition().x + p.getRadius()) && (PosY + Size/2.f) >= (p.getPosition().y - p.getRadius()) && (PosY - Size/2.f) < (p.getPosition().y + p.getRadius())){
         return true;
     }
-    else {return false;}
+    else{
+        return false;
+    }
 }
 
-bool Gracz::collideMeta(const sf::FloatRect& finish) const {
+bool Gracz::collideMeta(const sf::FloatRect& finish) const{
     sf::FloatRect playerRect({PosX - Size/2.f, PosY - Size/2.f}, {Size, Size});
     return playerRect.findIntersection(finish).has_value();
 }
 
-void Gracz::draw(sf::RenderTarget& target) const {
+void Gracz::draw(sf::RenderTarget& target) const{
     target.draw(shape);
 }
 
